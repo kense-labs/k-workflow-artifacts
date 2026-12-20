@@ -1,6 +1,6 @@
 # k-workflow-artifacts
 
-K0948 · 制品服务接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0948 · 制品服务接口 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 CI 制品发布校验器，校验制品名安全字符（禁含 / \ ..）、保留天数（1..90）与单制品大小上限。
 
@@ -11,7 +11,7 @@ CI 制品发布校验器，校验制品名安全字符（禁含 / \ ..）、保�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import workflow_artifacts;`：
 
 ```sh
-k add kense-labs/k-workflow-artifacts --version "^0.1.0"
+k add kense-labs/k-workflow-artifacts --version "^0.1.1"
 k lock
 k audit
 ```
