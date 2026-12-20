@@ -1,7 +1,7 @@
 namespace workflow_artifacts;
 
 import std;
-import .internal.core;
+import .internal.workflow_artifacts_core;
 
 struct ArtifactMeta {
     ok:             bool = false,
@@ -19,7 +19,7 @@ fn artifacts_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn publish_artifact(name: const u8[:], size_bytes: i64, max_bytes: i64, retention_days: i64) -> ArtifactMeta {
-    if !core::safe_artifact_name(name) {
+    if !workflow_artifacts_core::safe_artifact_name(name) {
         return ArtifactMeta { ok: false, rc: 1, .. };
     }
     if retention_days < 1 || retention_days > 90 {
