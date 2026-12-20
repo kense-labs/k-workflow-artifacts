@@ -1,0 +1,8 @@
+{
+  "scope": "CI 制品发布校验器，校验制品名安全字符（禁含 / \\ ..）、保留天数（1..90）与单制品大小上限。",
+  "domain": "制品名安全性、保留天数与体积上限共 32 组发布验证。",
+  "mutant": [
+    "    if retention_days < 1 || retention_days > 90 {",
+    "    if retention_days < 0 || retention_days > 90 {"
+  ]
+}
