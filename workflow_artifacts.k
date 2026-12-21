@@ -10,7 +10,7 @@ struct ArtifactMeta {
     size_bytes:     i64  = 0,
 }
 
-fn artifacts_diagnostic(rc: i64) -> const u8[:] {
+inline fn artifacts_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_artifact_name"; }
     if rc == 2 { return "invalid_retention_days"; }
@@ -18,7 +18,7 @@ fn artifacts_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn publish_artifact(name: const u8[:], size_bytes: i64, max_bytes: i64, retention_days: i64) -> ArtifactMeta {
+inline fn publish_artifact(name: const u8[:], size_bytes: i64, max_bytes: i64, retention_days: i64) -> ArtifactMeta {
     if !workflow_artifacts_core::safe_artifact_name(name) {
         return ArtifactMeta { ok: false, rc: 1, .. };
     }
